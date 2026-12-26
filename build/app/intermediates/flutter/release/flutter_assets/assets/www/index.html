@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>W_Hamo</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- SPLASH SCREEN -->
+  <section id="screen-splash" class="screen splash active">
+    <div class="splash-inner">
+      <img src="app_icon.png" alt="W_Hamo" class="splash-logo" />
+      <h1 class="splash-title">W_Hamo</h1>
+      <p class="splash-sub">تواصل محلي فوري بدون إنترنت</p>
+      <div class="spinner"></div>
+    </div>
+  </section>
+
+  <!-- LOGIN SCREEN (MODERN REDESIGN) -->
+  <section id="screen-login" class="screen login">
+    <div class="login-hero">
+      <img src="app_icon.png" alt="W_Hamo" class="login-logo-v2" />
+      <h1 class="login-brand">W_Hamo</h1>
+      <p class="login-tagline">تواصل محلي فوري بدون إنترنت</p>
+    </div>
+    <div class="login-card">
+      <div class="login-avatar-wrap">
+        <div class="avatar-picker lg-pick" id="login-avatar-btn">
+          <div id="login-avatar-preview" class="avatar-circle lg">W</div>
+          <span class="cam-badge" data-icon="camera"></span>
+        </div>
+        <div class="login-avatar-hint">صورة الحساب</div>
+      </div>
+
+      <div class="field-group-v2">
+        <div class="input-box-v2">
+          <span class="ib-ico" data-icon="user"></span>
+          <input id="login-name-input" type="text" maxlength="25" placeholder="الاسم الكامل" autocomplete="off" />
+        </div>
+        <div class="input-box-v2">
+          <span class="ib-ico" data-icon="at"></span>
+          <input id="login-username-input" type="text" maxlength="24" placeholder="اسم المستخدم (إنجليزي صغير و _ فقط)" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" />
+        </div>
+        <div class="username-rule-hint">يُسمح بالحروف الإنجليزية الصغيرة والأرقام والشرطة السفلية (_) فقط</div>
+        <p id="login-error" class="error-text hidden"></p>
+      </div>
+
+      <button id="login-submit-btn" class="btn primary full login-cta">متابعة</button>
+      <button id="login-perms-btn" class="btn ghost full with-icon login-perms-v2">
+        <span class="btn-svg" data-icon="shield"></span>
+        <span>أذونات التطبيق</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- MAIN APP (MODERN WHATSAPP BOTTOM NAV) -->
+  <section id="screen-home" class="screen">
+    <!-- MODERN WHITE HEADER -->
+    <header class="modern-appbar">
+      <div class="brand-group">
+        <span class="modern-logo-text">W_Hamo</span>
+        <span id="ip-status-dot" class="ip-dot offline" title="حالة الاتصال بالشبكة"></span>
+      </div>
+      <div class="appbar-actions">
+        <button class="icon-btn dark" id="top-camera-btn" title="حالة جديدة" data-icon="camera"></button>
+        <button class="icon-btn dark" id="top-search-btn" title="بحث" data-icon="search"></button>
+      </div>
+    </header>
+
+    <!-- CHATS TAB -->
+    <div id="tab-chats" class="tab-panel active">
+      <div class="search-pill-wrap" id="chats-search-pill">
+        <span class="pill-ico" data-icon="search"></span>
+        <span class="pill-text">ابحث باليوزر نيم أو عنوان IP...</span>
+      </div>
+
+      <div id="chats-list" class="chats-list"></div>
+      <div id="chats-empty" class="empty-state">
+        <div class="empty-icon-circle" data-icon="message"></div>
+        <h3>لا توجد محادثات بعد</h3>
+        <p>اضغط على زر المحادثة الجديدة للبحث عن حساب باليوزر نيم أو عنوان IP</p>
+      </div>
+    </div>
+
+    <!-- STATUS / STORIES TAB -->
+    <div id="tab-status" class="tab-panel">
+      <div class="page-head-sub">الحالات</div>
+      <div class="status-scroll">
+        <div class="my-status-card" id="my-status-row">
+          <div class="status-ring-wrap">
+            <div id="my-status-avatar" class="avatar-circle md"></div>
+            <button id="add-status-plus" class="status-plus-badge" data-icon="plus"></button>
+          </div>
+          <div class="status-card-body">
+            <div class="status-card-title">حالتي</div>
+            <div id="my-status-sub" class="status-card-sub">اضغط لإضافة حالة نصية أو صورة</div>
+          </div>
+        </div>
+
+        <div id="stories-section" class="hidden">
+          <div class="section-label">الحالات الحديثة</div>
+          <div id="stories-list" class="stories-list"></div>
+        </div>
+
+        <div id="stories-empty" class="empty-state compact">
+          <div class="empty-icon-circle" data-icon="circle"></div>
+          <h3>لا توجد حالات حالياً</h3>
+          <p>حالتك تظهر تلقائياً لكل الأشخاص الذين تتواصل معهم على التطبيق</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- CALLS TAB -->
+    <div id="tab-calls" class="tab-panel">
+      <div class="page-head-sub">المكالمات</div>
+      <div id="calls-list" class="chats-list"></div>
+      <div id="calls-empty" class="empty-state">
+        <div class="empty-icon-circle" data-icon="phone"></div>
+        <h3>لا توجد مكالمات بعد</h3>
+        <p>يمكنك بدء مكالمة صوتية مباشرة من داخل أي محادثة على نفس الشبكة</p>
+      </div>
+    </div>
+
+    <!-- SETTINGS / PROFILE TAB -->
+    <div id="tab-settings" class="tab-panel">
+      <div class="page-head-sub">الحساب</div>
+      <div class="settings-scroll">
+        <div class="profile-summary-card">
+          <div id="settings-avatar-btn" class="avatar-picker sm-pick">
+            <div id="settings-avatar-preview" class="avatar-circle md-lg"></div>
+            <span class="cam-badge sm-cam" data-icon="camera"></span>
+          </div>
+          <div class="ps-info">
+            <div id="settings-name-val" class="ps-name"></div>
+            <div id="settings-user-val" class="ps-sub" dir="ltr"></div>
+          </div>
+          <button id="settings-edit-name" class="mini-btn accent" data-icon="edit"></button>
+        </div>
+
+        <div class="settings-group">
+          <div class="setting-row" id="row-edit-username">
+            <div class="set-ico" data-icon="at"></div>
+            <div class="set-body">
+              <div class="set-title">اليوزر نيم</div>
+              <div id="set-username-sub" class="set-sub" dir="ltr">---</div>
+            </div>
+            <button class="mini-btn" data-icon="edit"></button>
+          </div>
+          <div class="setting-row" id="row-copy-ip">
+            <div class="set-ico" data-icon="wifi"></div>
+            <div class="set-body">
+              <div class="set-title">عنوان الجهاز (IP)</div>
+              <div id="set-ip-sub" class="set-sub" dir="ltr">غير متصل</div>
+            </div>
+            <button id="settings-refresh-ip" class="mini-btn" data-icon="refresh"></button>
+            <button id="settings-copy-ip" class="mini-btn" data-icon="copy"></button>
+          </div>
+          <div class="setting-row" id="row-perms">
+            <div class="set-ico" data-icon="shield"></div>
+            <div class="set-body">
+              <div class="set-title">أذونات التطبيق</div>
+              <div class="set-sub">الميكروفون، الكاميرا، الصور، الشبكة</div>
+            </div>
+            <button class="btn outline sm">طلب</button>
+          </div>
+          <div class="setting-row" id="row-theme">
+            <div class="set-ico" data-icon="moon"></div>
+            <div class="set-body">
+              <div class="set-title">المظهر الداكن</div>
+              <div class="set-sub">تبديل بين الوضع الفاتح والداكن</div>
+            </div>
+            <span id="theme-state-label" class="muted sm">فاتح</span>
+          </div>
+          <div class="setting-row" id="row-dev-info">
+            <div class="set-ico dev-ico-accent" data-icon="star"></div>
+            <div class="set-body">
+              <div class="set-title">معلومات المطور</div>
+              <div class="set-sub">تفاصيل مطور تطبيق W_Hamo</div>
+            </div>
+            <span class="dev-row-chevron" data-icon="chevronLeft"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <button id="home-fab" class="fab" data-icon="newchat"></button>
+
+    <!-- MODERN WHATSAPP BOTTOM NAVIGATION -->
+    <nav class="bottom-nav">
+      <button class="bnav-item active" data-tab="chats">
+        <span class="bnav-pill" data-icon="message"></span>
+        <span class="bnav-label">الدردشات</span>
+      </button>
+      <button class="bnav-item" data-tab="status">
+        <span class="bnav-pill" data-icon="circle"><span id="status-nav-dot" class="nav-dot hidden"></span></span>
+        <span class="bnav-label">الحالات</span>
+      </button>
+      <button class="bnav-item" data-tab="calls">
+        <span class="bnav-pill" data-icon="phone"></span>
+        <span class="bnav-label">المكالمات</span>
+      </button>
+      <button class="bnav-item" data-tab="settings">
+        <span class="bnav-pill" data-icon="user"></span>
+        <span class="bnav-label">الحساب</span>
+      </button>
+    </nav>
+  </section>
+
+  <!-- SEARCH SCREEN (EXACT MATCH ONLY) -->
+  <section id="screen-search" class="screen">
+    <header class="modern-appbar bordered">
+      <button class="icon-btn dark back-btn" data-back="home" data-icon="arrowRight"></button>
+      <div class="search-top-input-wrap">
+        <input id="search-input" type="text" placeholder="ابحث باليوزر نيم أو IP..." autocomplete="off" />
+      </div>
+      <button class="btn primary sm" id="search-go-btn">بحث</button>
+    </header>
+    <div class="page-scroll">
+      <div id="search-loading" class="search-loading hidden">
+        <div class="spinner dark-spin"></div>
+        <span>جاري البحث عن الحساب...</span>
+      </div>
+      <p id="search-hint" class="muted center sm" style="margin-top:24px">
+        أدخل <strong>اليوزر نيم</strong> الخاص بالشخص أو عنوان الـ <strong>IP</strong> (مثل 192.168.1.2) للوصول لحسابه فقط
+      </p>
+      <div id="search-result-wrap" style="margin-top:14px"></div>
+    </div>
+  </section>
+
+  <!-- CHAT SCREEN -->
+  <section id="screen-chat" class="screen">
+    <header class="chat-modern-appbar">
+      <button class="icon-btn dark back-btn" data-back="home" data-icon="arrowRight"></button>
+      <div class="chat-peer-info" id="chat-peer-header-btn" style="cursor:pointer">
+        <div class="chat-avatar-outer">
+          <div class="avatar-circle sm" id="chat-avatar-wrap">
+            <span id="chat-avatar-text"></span>
+          </div>
+          <span id="chat-online-dot" class="online-dot"></span>
+        </div>
+        <div class="peer-text">
+          <div id="chat-name" class="peer-name"></div>
+          <div id="chat-sub" class="peer-sub" dir="ltr"></div>
+        </div>
+      </div>
+      <div class="appbar-actions">
+        <button class="icon-btn dark" id="chat-video-btn" data-icon="video"></button>
+        <button class="icon-btn dark" id="chat-call-btn" data-icon="phone"></button>
+        <button class="icon-btn dark" id="chat-menu-btn" data-icon="more"></button>
+      </div>
+    </header>
+
+    <div id="chat-messages" class="chat-wallpaper"></div>
+
+    <!-- Live Voice Recording Bar -->
+    <div id="recording-bar" class="recording-bar hidden">
+      <button id="rec-cancel-btn" class="rec-cancel" data-icon="trash"></button>
+      <div class="rec-center">
+        <span class="rec-dot"></span>
+        <span id="rec-timer" class="rec-timer">0:00</span>
+        <span class="rec-label">جاري تسجيل رسالة صوتية...</span>
+      </div>
+      <button id="rec-send-btn" class="send-fab" data-icon="send"></button>
+    </div>
+
+    <!-- Inline Message Edit Banner -->
+    <div id="editing-bar" class="editing-bar hidden">
+      <div class="edit-bar-ico" data-icon="edit"></div>
+      <div class="edit-bar-body">
+        <div class="edit-bar-title">تعديل الرسالة</div>
+        <div id="edit-bar-preview" class="edit-bar-preview"></div>
+      </div>
+      <button id="edit-cancel-btn" class="icon-btn dark" data-icon="close"></button>
+    </div>
+
+    <!-- Input Bar (Unified WhatsApp pill with integrated Reply preview!) -->
+    <div id="normal-input-bar" class="chat-input-bar">
+      <div class="input-dock-card">
+        <div id="reply-bar" class="reply-bar hidden">
+          <div class="reply-bar-inner">
+            <div class="reply-bar-accent"></div>
+            <div class="reply-bar-body">
+              <div id="reply-bar-sender" class="reply-bar-sender"></div>
+              <div id="reply-bar-preview" class="reply-bar-preview"></div>
+            </div>
+            <button id="reply-cancel-btn" class="icon-btn dark reply-close-btn" data-icon="close"></button>
+          </div>
+        </div>
+        <div class="input-pill">
+          <button class="icon-btn dark" id="emoji-toggle-btn" title="الإيموجي" data-icon="smile"></button>
+          <textarea id="chat-input" rows="1" placeholder="رسالة"></textarea>
+          <button class="icon-btn dark" id="attach-btn" title="إرسال ملف" data-icon="attach"></button>
+          <button class="icon-btn dark" id="camera-btn" title="إرسال صورة" data-icon="camera"></button>
+        </div>
+      </div>
+      <button id="send-btn" class="send-fab" data-icon="mic"></button>
+    </div>
+    <input id="hidden-file-input" type="file" accept="*/*" hidden />
+    <input id="hidden-video-input" type="file" accept="video/*" hidden />
+  </section>
+
+
+  <!-- PEER PROFILE & SHARED MEDIA SCREEN -->
+  <section id="screen-peer-profile" class="screen">
+    <header class="modern-appbar bordered">
+      <button class="icon-btn dark back-btn" id="peer-prof-back" data-icon="arrowRight"></button>
+      <div class="peer-prof-top-title">بيانات الحساب</div>
+    </header>
+    <div class="page-scroll peer-prof-scroll">
+      <div class="peer-prof-hero">
+        <div id="peer-prof-avatar" class="avatar-circle xl peer-prof-av"></div>
+        <h2 id="peer-prof-name" class="peer-prof-name"></h2>
+        <div id="peer-prof-user" class="peer-prof-sub" dir="ltr"></div>
+        <div id="peer-prof-ip" class="peer-prof-ip-pill" dir="ltr"></div>
+        <div class="peer-prof-actions">
+          <button id="peer-prof-call" class="peer-act-btn">
+            <span data-icon="phone"></span>
+            <span>اتصال صوتي</span>
+          </button>
+          <button id="peer-prof-msg" class="peer-act-btn">
+            <span data-icon="message"></span>
+            <span>رسالة</span>
+          </button>
+        </div>
+      </div>
+      <div class="peer-prof-section">
+        <div class="section-label">الوسائط المشتركة</div>
+        <div id="peer-prof-media-grid" class="media-grid"></div>
+        <div id="peer-prof-media-empty" class="muted center sm" style="padding:18px 0">لا توجد صور مشتركة في هذه المحادثة</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ADD STORY MODAL (WhatsApp-style Text + Image/Video Preview & Caption) -->
+  <div id="story-composer" class="story-composer hidden">
+    <header class="story-comp-bar">
+      <button class="icon-btn story-hdr-btn" id="story-comp-close" type="button" data-icon="close"></button>
+      <div class="story-comp-tools">
+        <button class="icon-btn story-hdr-btn" id="story-img-btn" type="button" title="صورة" data-icon="image"></button>
+        <button class="icon-btn story-hdr-btn" id="story-vid-btn" type="button" title="فيديو" data-icon="video"></button>
+        <button class="icon-btn story-hdr-btn" id="story-bg-btn" type="button" title="لون الخلفية" data-icon="palette"></button>
+        <button class="icon-btn story-hdr-btn hidden" id="story-media-clear-btn" type="button" title="إزالة الوسائط" data-icon="trash"></button>
+      </div>
+    </header>
+    <div class="story-comp-center" id="story-comp-center">
+      <img id="story-comp-img" class="story-comp-media hidden" alt="" />
+      <video id="story-comp-video" class="story-comp-media hidden" playsinline webkit-playsinline preload="metadata" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+      <button id="story-comp-play-btn" class="vid-center-play hidden" type="button" aria-label="تشغيل/إيقاف"></button>
+      <textarea id="story-text-input" maxlength="300" placeholder="اكتب حالتك هنا..."></textarea>
+    </div>
+    <div id="story-caption-bar" class="story-caption-bar hidden">
+      <input id="story-caption-input" type="text" maxlength="200" placeholder="إضافة شرح توضيحي..." autocomplete="off" />
+      <button id="story-caption-send-btn" class="send-fab story-cap-send" type="button" data-icon="send"></button>
+    </div>
+    <button id="story-publish-btn" class="fab story-send-fab" type="button" data-icon="send"></button>
+  </div>
+
+  <!-- FULLSCREEN STORY VIEWER (WhatsApp-style) -->
+  <div id="story-viewer" class="story-viewer hidden">
+    <div id="story-progress-bars" class="story-progress-bars"></div>
+    <div class="story-viewer-header">
+      <button class="icon-btn story-hdr-btn" id="story-viewer-close" type="button" data-icon="close"></button>
+      <div id="story-viewer-avatar" class="avatar-circle sm"></div>
+      <div class="peer-text" style="flex:1">
+        <div id="story-viewer-name" class="peer-name white"></div>
+        <div id="story-viewer-time" class="peer-sub white"></div>
+      </div>
+      <button class="icon-btn story-hdr-btn hidden" id="story-viewer-delete" type="button" data-icon="trash"></button>
+    </div>
+    <div id="story-viewer-stage" class="story-viewer-stage">
+      <img id="story-viewer-img" class="story-viewer-img hidden" alt="" />
+      <video id="story-viewer-video" class="story-viewer-video hidden" playsinline webkit-playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+      <div id="story-viewer-text" class="story-viewer-text"></div>
+      <div id="story-heart-burst" class="story-heart-burst hidden"></div>
+    </div>
+    <div id="story-viewer-caption" class="story-viewer-caption hidden"></div>
+    <div class="story-tap-zone left" id="story-next-zone"></div>
+    <div class="story-tap-zone right" id="story-prev-zone"></div>
+
+    <!-- Bottom bar for OWN story: Viewers count button -->
+    <div id="story-owner-footer" class="story-owner-footer hidden">
+      <button id="story-viewers-btn" class="story-viewers-pill" type="button">
+        <span data-icon="eye"></span>
+        <span id="story-viewers-count">0 مشاهدة</span>
+      </button>
+    </div>
+
+    <!-- Bottom bar for PEER story: Reply pill + Heart reaction -->
+    <div id="story-peer-footer" class="story-peer-footer hidden">
+      <button id="story-heart-btn" class="story-heart-btn" type="button" data-icon="heart"></button>
+      <div class="story-reply-pill">
+        <input id="story-reply-input" type="text" placeholder="رد على الحالة..." autocomplete="off" />
+        <button id="story-reply-send-btn" class="story-reply-send-btn" type="button" data-icon="send"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN WHATSAPP-STYLE IMAGE VIEWER -->
+  <div id="image-viewer" class="wa-media-viewer hidden">
+    <header class="wa-mv-bar">
+      <button id="img-viewer-close" class="icon-btn story-hdr-btn" type="button" data-icon="arrowRight"></button>
+      <div class="wa-mv-meta">
+        <div id="img-viewer-title" class="wa-mv-title">صورة</div>
+        <div id="img-viewer-sub" class="wa-mv-sub"></div>
+      </div>
+    </header>
+    <div class="wa-mv-stage" id="img-viewer-stage">
+      <img id="img-viewer-el" class="wa-mv-img" src="" alt="" />
+    </div>
+  </div>
+
+  <!-- CUSTOM BUILT-IN IN-APP VIDEO PLAYER -->
+  <div id="video-viewer" class="wa-media-viewer hidden">
+    <header class="wa-mv-bar" id="vid-viewer-bar">
+      <button id="vid-viewer-close" class="icon-btn story-hdr-btn" type="button" data-icon="arrowRight"></button>
+      <div class="wa-mv-meta">
+        <div id="vid-viewer-title" class="wa-mv-title">فيديو</div>
+        <div id="vid-viewer-sub" class="wa-mv-sub"></div>
+      </div>
+      <button id="vid-viewer-save" class="icon-btn story-hdr-btn" type="button" title="تنزيل" data-icon="download"></button>
+    </header>
+    <div class="wa-mv-stage" id="vid-viewer-stage">
+      <video id="vid-viewer-el" class="wa-mv-video" playsinline webkit-playsinline preload="auto" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+      <div id="vid-seek-flash-l" class="vid-seek-flash left hidden">-5s</div>
+      <div id="vid-seek-flash-r" class="vid-seek-flash right hidden">+5s</div>
+      <button id="vid-center-play" class="vid-center-play" type="button" aria-label="تشغيل/إيقاف"></button>
+    </div>
+    <div class="vid-controls-bar" id="vid-controls-bar">
+      <div class="vid-seek-row">
+        <span id="vid-cur-time" class="vid-time">0:00</span>
+        <input id="vid-seek-range" class="vid-seek-range" type="range" min="0" max="1000" value="0" step="1" />
+        <span id="vid-tot-time" class="vid-time">0:00</span>
+      </div>
+      <div class="vid-btns-row">
+        <button id="vid-play-btn" class="vid-ctrl-btn" type="button" aria-label="تشغيل"></button>
+        <button id="vid-mute-btn" class="vid-ctrl-btn" type="button" aria-label="كتم"></button>
+        <button id="vid-speed-btn" class="vid-speed-btn" type="button">1x</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE SQUARE PROFILE PICTURE CROPPER -->
+  <div id="avatar-crop-modal" class="crop-modal hidden">
+    <header class="crop-bar">
+      <button id="crop-cancel-top" class="icon-btn story-hdr-btn" type="button" data-icon="close"></button>
+      <div class="crop-title">قص الصورة الشخصية</div>
+      <button id="crop-save-top" class="crop-done-btn" type="button">حفظ</button>
+    </header>
+    <div class="crop-stage" id="crop-stage">
+      <div class="crop-box" id="crop-box">
+        <img id="crop-img" class="crop-img" alt="" draggable="false" />
+        <div class="crop-circle-guide"></div>
+        <span class="crop-corner tl"></span>
+        <span class="crop-corner tr"></span>
+        <span class="crop-corner bl"></span>
+        <span class="crop-corner br"></span>
+      </div>
+    </div>
+    <div class="crop-footer">
+      <div class="crop-hint">اسحب الصورة أو كبّرها لضبط الإطار المربع</div>
+      <div class="crop-zoom-row">
+        <span class="crop-zoom-lbl">−</span>
+        <input id="crop-zoom-range" class="crop-zoom-range" type="range" min="1" max="3" step="0.01" value="1" />
+        <span class="crop-zoom-lbl">+</span>
+      </div>
+      <div class="crop-actions">
+        <button id="crop-cancel-btn" class="crop-btn-cancel" type="button">إلغاء</button>
+        <button id="crop-save-btn" class="crop-btn-save" type="button">حفظ الصورة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VOICE CALL OVERLAY -->
+  <div id="call-overlay" class="call-overlay hidden">
+    <div class="call-top">
+      <div class="call-enc-pill">مكالمة محلية عبر الشبكة</div>
+      <div id="call-peer-name" class="call-name"></div>
+      <div id="call-status-text" class="call-status">جاري الاتصال...</div>
+      <div id="call-timer" class="call-timer hidden">00:00</div>
+    </div>
+    <div class="call-avatar-wrap">
+      <div class="call-pulse-ring"></div>
+      <div id="call-peer-avatar" class="avatar-circle xl"></div>
+    </div>
+    <div class="call-dock" id="call-actions-active">
+      <div class="call-btn-col">
+        <button id="call-speaker-btn" class="call-btn soft" data-icon="speaker"></button>
+        <span class="call-btn-lbl">مكبر</span>
+      </div>
+      <div class="call-btn-col">
+        <button id="call-mute-btn" class="call-btn soft" data-icon="mic"></button>
+        <span class="call-btn-lbl">كتم</span>
+      </div>
+      <div class="call-btn-col">
+        <button id="call-share-btn" class="call-btn soft" data-icon="screenShare"></button>
+        <span class="call-btn-lbl">الشاشة</span>
+      </div>
+      <div class="call-btn-col">
+        <button id="call-end-btn" class="call-btn end" data-icon="phoneHangup"></button>
+        <span class="call-btn-lbl">إنهاء</span>
+      </div>
+    </div>
+    <div class="call-dock incoming hidden" id="call-actions-incoming">
+      <div class="call-btn-col swipe-reject-col">
+        <span class="call-btn-lbl top-lbl">اسحب لأسفل للرفض</span>
+        <div class="swipe-track">
+          <button id="call-reject-btn" class="call-btn end lg-call swipe-reject-btn" data-icon="phoneHangup"></button>
+        </div>
+        <div class="swipe-down-hint" data-icon="chevronDown"></div>
+      </div>
+      <div class="call-btn-col swipe-answer-col">
+        <div class="swipe-up-hint" id="swipe-up-hint" data-icon="chevronUp"></div>
+        <div class="swipe-track">
+          <button id="call-accept-btn" class="call-btn accept lg-call swipe-answer-btn" data-icon="phoneSolid"></button>
+        </div>
+        <span class="call-btn-lbl">ارفع لأعلى للرد</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- REACTION + MESSAGE ACTION SHEET -->
+  <div id="sheet-backdrop" class="sheet-backdrop hidden">
+    <div id="sheet-content" class="sheet-content"></div>
+  </div>
+
+
+  <!-- EMOJI / STICKERS BOTTOM SHEET -->
+  <div id="emoji-sheet-backdrop" class="emoji-backdrop hidden">
+    <div class="emoji-sheet">
+      <div class="sheet-handle"></div>
+      <div class="emoji-tabs" id="emoji-tabs"></div>
+      <div class="emoji-grid" id="emoji-grid"></div>
+      <div class="emoji-footer">
+        <button id="emoji-kb-btn" class="btn outline sm">لوحة المفاتيح</button>
+        <button id="emoji-del-btn" class="btn ghost sm" data-icon="backspace"></button>
+      </div>
+    </div>
+  </div>
+  <script src="sfx_data.js"></script>
+  <script src="app.js"></script>
+
+  <!-- DEVELOPER INFO MODAL (Premium Card) -->
+  <div id="dev-info-modal" class="dev-modal-backdrop hidden">
+    <div class="dev-modal-card" role="dialog" aria-label="معلومات المطور">
+      <div class="dev-hero-bg">
+        <div class="dev-hero-glow"></div>
+        <div class="dev-brand-pill">W_Hamo</div>
+      </div>
+      <div class="dev-avatar-wrap">
+        <div class="dev-avatar-ring">
+          <img src="dev_avatar.jpg" alt="حمو" class="dev-avatar-img" />
+        </div>
+        <span class="dev-verified-badge" data-icon="check"></span>
+      </div>
+      <div class="dev-card-body">
+        <div class="dev-name-row">
+          <h2 class="dev-name">حمو</h2>
+        </div>
+        <div class="dev-stars" aria-label="خمس نجوم">
+          <span class="dev-star" data-icon="starSolid"></span>
+          <span class="dev-star" data-icon="starSolid"></span>
+          <span class="dev-star" data-icon="starSolid"></span>
+          <span class="dev-star" data-icon="starSolid"></span>
+          <span class="dev-star" data-icon="starSolid"></span>
+        </div>
+        <div class="dev-role-badge">مطور ومصمم التطبيق</div>
+        <div class="dev-meta-grid">
+          <div class="dev-meta-item wide">
+            <span class="dev-meta-ico" data-icon="user"></span>
+            <span class="dev-meta-val" dir="ltr">Mohamed- Mustafa</span>
+          </div>
+          <div class="dev-meta-item">
+            <span class="dev-meta-ico" data-icon="shield"></span>
+            <span class="dev-meta-val" dir="ltr">v4.7</span>
+          </div>
+        </div>
+        <button id="dev-modal-done-btn" class="dev-done-btn" type="button">حسناً</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM EDIT NAME MODAL -->
+  <div id="edit-name-modal" class="custom-modal-backdrop hidden">
+    <div class="custom-modal-card" role="dialog" aria-label="تعديل الاسم">
+      <div class="custom-modal-head">
+        <span class="custom-modal-ico" data-icon="user"></span>
+        <h3>تعديل الاسم</h3>
+      </div>
+      <div class="custom-field-wrap">
+        <input id="edit-name-input" type="text" maxlength="32" placeholder="اكتب اسمك الجديد..." autocomplete="off" />
+      </div>
+      <div id="edit-name-err" class="custom-modal-err hidden"></div>
+      <div class="custom-modal-actions">
+        <button id="edit-name-cancel" class="custom-btn secondary" type="button">إلغاء</button>
+        <button id="edit-name-save" class="custom-btn primary" type="button">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CUSTOM EDIT USERNAME MODAL -->
+  <div id="edit-username-modal" class="custom-modal-backdrop hidden">
+    <div class="custom-modal-card" role="dialog" aria-label="تعديل اليوزر نيم">
+      <div class="custom-modal-head">
+        <span class="custom-modal-ico" data-icon="at"></span>
+        <h3>تعديل اليوزر نيم</h3>
+      </div>
+      <div class="custom-field-wrap username-field">
+        <span class="custom-at-prefix">@</span>
+        <input id="edit-username-input" type="text" maxlength="24" dir="ltr" placeholder="username_here" autocomplete="off" autocapitalize="none" spellcheck="false" />
+      </div>
+      <div class="custom-modal-hint">حروف إنجليزية صغيرة وأرقام و _ فقط — ستستمر محادثاتك كما هي</div>
+      <div id="edit-username-err" class="custom-modal-err hidden"></div>
+      <div class="custom-modal-actions">
+        <button id="edit-username-cancel" class="custom-btn secondary" type="button">إلغاء</button>
+        <button id="edit-username-save" class="custom-btn primary" type="button">حفظ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- VIDEO LOADING WAITING MODAL -->
+  <div id="video-loading-modal" class="custom-modal-backdrop hidden">
+    <div class="video-loading-card" role="status" aria-live="polite">
+      <div class="video-spinner"></div>
+      <div class="video-loading-title">جاري تجهيز الفيديو...</div>
+      <div class="video-loading-sub">يرجى الانتظار لحظات حتى تظهر المعاينة</div>
+    </div>
+  </div>
+
+  <input id="multi-img-input" type="file" accept="image/*" multiple hidden />
+
+  <!-- WHATSAPP-STYLE AVATAR QUICK POPUP (953391.jpg) -->
+  <div id="avatar-popup-modal" class="av-popup-backdrop hidden">
+    <div class="av-popup-card" role="dialog" aria-label="صورة الحساب">
+      <div class="av-popup-img-wrap" id="av-popup-img-wrap">
+        <img id="av-popup-img" class="av-popup-img hidden" alt="" />
+        <div id="av-popup-letter" class="av-popup-letter hidden"></div>
+        <div class="av-popup-top">
+          <span id="av-popup-name" class="av-popup-name"></span>
+        </div>
+      </div>
+      <div class="av-popup-actions">
+        <button id="av-popup-chat-btn" class="av-popup-btn" type="button" title="محادثة" data-icon="message"></button>
+        <button id="av-popup-info-btn" class="av-popup-btn" type="button" title="معلومات" data-icon="info"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FULLSCREEN PROFILE PICTURE VIEWER (953390.jpg) -->
+  <div id="profile-pic-viewer" class="pp-viewer hidden">
+    <header class="pp-viewer-bar">
+      <button id="pp-viewer-back" class="icon-btn story-hdr-btn" type="button" data-icon="arrowRight"></button>
+      <div id="pp-viewer-title" class="pp-viewer-title">صورة الملف الشخصي</div>
+    </header>
+    <div class="pp-viewer-stage">
+      <img id="pp-viewer-img" class="pp-viewer-img hidden" alt="" />
+      <div id="pp-viewer-letter" class="pp-viewer-letter hidden"></div>
+    </div>
+  </div>
+
+  <!-- WHATSAPP-STYLE VERTICAL ALBUM VIEWER (953447.jpg / 953455.mp4) -->
+  <div id="album-viewer" class="album-viewer hidden">
+    <header class="album-viewer-bar">
+      <button id="album-viewer-back" class="icon-btn dark" type="button" data-icon="arrowRight"></button>
+      <div class="album-viewer-head-text">
+        <div id="album-viewer-title" class="album-viewer-title"></div>
+        <div id="album-viewer-sub" class="album-viewer-sub"></div>
+      </div>
+    </header>
+    <div id="album-viewer-list" class="album-viewer-list"></div>
+  </div>
+
+  <!-- IN-APP 2-MINUTE VIDEO TRIMMER MODAL -->
+  <div id="video-trim-modal" class="wa-media-viewer hidden" style="z-index:9860">
+    <header class="wa-mv-bar">
+      <button id="trim-cancel-top" class="icon-btn story-hdr-btn" type="button" data-icon="close"></button>
+      <div class="wa-mv-meta">
+        <div class="wa-mv-title">قص الفيديو (الحد الأقصى دقيقة)</div>
+        <div id="trim-dur-summary" class="wa-mv-sub">00:00 → 01:00</div>
+      </div>
+      <button id="trim-send-top" class="crop-done-btn" type="button">إرسال</button>
+    </header>
+    <div class="wa-mv-stage" id="trim-stage">
+      <video id="trim-video-el" class="wa-mv-video" playsinline webkit-playsinline preload="metadata" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7"></video>
+      <button id="trim-center-play" class="vid-center-play" type="button" aria-label="تشغيل/إيقاف"></button>
+    </div>
+    <div class="trim-footer">
+      <div class="trim-slider-row">
+        <span class="trim-lbl">البداية</span>
+        <input id="trim-start-range" class="vid-seek-range" type="range" min="0" max="100" step="0.1" value="0" />
+        <span id="trim-start-txt" class="vid-time">0:00</span>
+      </div>
+      <div class="trim-slider-row">
+        <span class="trim-lbl">النهاية</span>
+        <input id="trim-end-range" class="vid-seek-range" type="range" min="0" max="60" step="0.1" value="60" />
+        <span id="trim-end-txt" class="vid-time">1:00</span>
+      </div>
+      <div class="crop-actions" style="margin-top:6px">
+        <button id="trim-cancel-btn" class="crop-btn-cancel" type="button">إلغاء</button>
+        <button id="trim-send-btn" class="crop-btn-save" type="button">إرسال الفيديو</button>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

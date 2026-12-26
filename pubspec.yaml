@@ -1,0 +1,30 @@
+name: w_hamo
+description: W_Hamo 2.5 Modern Offline P2P Messenger
+publish_to: 'none'
+version: 5.6.0+23
+
+environment:
+  sdk: '>=3.0.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.8.0
+  webview_flutter_android: ^3.16.0
+  shared_preferences: ^2.3.2
+  network_info_plus: ^6.0.1
+  permission_handler: ^11.3.1
+  image_picker: ^1.1.2
+  file_picker: ^8.1.4
+  uuid: ^4.5.1
+  path_provider: ^2.1.4
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
+  assets:
+    - assets/www/
